@@ -114,5 +114,14 @@ gen_IDDR: for i in 0 to 7 generate
 -- TODO!! This line is not correct, you need to figure out the appropriate mapping of the 8 different Q1 bits and the 8
 -- different Q2 bits to make a 16 bit number.  Don't forget to invert the upper-most bit to take what was a number in 
 -- "offset binary" and turn it into a signed number.  
-ADC_DATA <= Q1 & Q2;
+-- Invert the MSB (bit 15) and assign bit 14 normally
+ADC_DATA(15) <= not Q1(7);
+ADC_DATA(14) <= Q2(7);
+
+-- Alternate between Q1 and Q2 for the remaining bits (13 down to 0)
+-- This is basically Q1(6) & Q2(6) & Q1(5) & Q2(5)...etc.
+gen_adc_data: for i in 0 to 6 generate
+    ADC_DATA(2*i + 1) <= Q1(i);
+    ADC_DATA(2*i)     <= Q2(i);
+end generate gen_adc_data;
 end Behavioral;

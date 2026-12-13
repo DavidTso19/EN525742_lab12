@@ -62,6 +62,16 @@ begin
     wait for 10 us;
     -- TODO : in here, write some code to create PSEN signals which will rotate the the ADC_CLK a full 360 degrees from 
     -- its starting location.  Then stop rotating.
+    -- Since our clock is 125MHz, the period is 8ns.
+    -- We know from lecture that each PSEN pulse causes phase shift by 17.9ps.
+    -- So we need 8ns/17.9ps which is about 447 pulses to complete 360 degrees.
+    -- From experimenting, we need 448 pulses to return to starting location.
+    for i in 0 to 447 loop
+        PSEN <= '1';
+        wait for 5 ns;
+        PSEN <= '0';
+        wait for 65 ns;
+    end loop;
     wait; 
  end process;
 
